@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GameX - Login</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <div class="logo">🎮 GameX</div>
+    <p class="tagline">The Ultimate Gaming Platform</p>
+
+    <div class="auth-box">
+        <h2>Welcome Back!</h2>
+
+        <form action="/login" method="post">
+            <div class="input-group">
+                <label>👤 PlayerName</label>
+                <input type="text" name="playerName" placeholder="Enter your username" required/>
+            </div>
+
+            <div class="input-group">
+                <label>🔒 Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required/>
+            </div>
+
+            <p th:text="${msg}" th:if="${msg}" class="msg error"></p>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+
+        <p class="switch">Don't have an account? <a href="/register">Register</a></p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+@charset "UTF-8";
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #1f1c2c, #928DAB);
+    color: white;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.header {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.headBtn {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.headBtn:hover {
+    transform: scale(1.05);
+}
+
+.modeBadge {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: black;
+    font-weight: bold;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ── Online Players Panel ─────────────────────────────────────────────────── */
+#onlineBtn {
+    position: absolute;
+    top: 20px;
+    right: -41px;
+    padding: 10px 10px;
+    font-size: 20px;
+    border-radius: 0 10px 10px 0;
+}
+
+#usersPanel {
+    position: fixed;
+    top: 70px;
+    left: -270px;
+    width: 250px;
+    height: 400px;
+    background: rgba(15, 15, 15, 0.9);
+    backdrop-filter: blur(8px);
+    border-radius: 0 15px 15px 0;
+    box-shadow: -3px 0 10px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    z-index: 100;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    transition: left 0.5s ease;
+}
+
+#usersPanel h3 {
+    text-align: center;
+    color: #00f2fe;
+    margin-bottom: 5px;
+}
+
+.onlineCount {
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 10px;
+}
+
+#usersPanel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #00f2fe rgba(255, 255, 255, 0.1);
+}
+
+#usersPanel ul::-webkit-scrollbar { width: 6px; }
+#usersPanel ul::-webkit-scrollbar-thumb {
+    background-color: #00f2fe;
+    border-radius: 6px;
+}
+
+#usersPanel li {
+    background: rgba(255, 255, 255, 0.1);
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.inviteBtn {
+    background: linear-gradient(45deg, #43e97b, #38f9d7);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: bold;
+}
+
+.inviteBtn:hover { transform: scale(1.05); }
+
+.inGameTag {
+    color: gray;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* ── Invite Popup ─────────────────────────────────────────────────────────── */
+#invitePanel {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: -320px;
+    width: 220px;
+    background: rgba(0, 0, 0, 0.92);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+    transition: right 0.5s ease;
+    z-index: 200;
+    border: 1px solid rgba(0, 242, 254, 0.3);
+}
+
+#inviteText {
+    font-size: 14px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.inviteBtns {
+    display: flex;
+    gap: 8px;
+}
+
+#invitePanel button {
+    flex: 1;
+    background: linear-gradient(45deg, #43e97b, #38f9d7);
+    border: none;
+    border-radius: 8px;
+    padding: 7px;
+    cursor: pointer;
+    color: black;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+#declineInviteBtn {
+    background: linear-gradient(45deg, #f44336, #e53935) !important;
+    color: white !important;
+}
+
+/* ── Notifications ────────────────────────────────────────────────────────── */
+#notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.error-box {
+    background: linear-gradient(135deg, #f44336, #c62828);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    font-size: 14px;
+}
+
+.success-box {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    color: black;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.error-box.hide,
+.success-box.hide {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+/* ── Pre Game Area ────────────────────────────────────────────────────────── */
+#preGame {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    width: 75%;
+    max-width: 800px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lobbyHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+#prestatus {
+    font-size: 18px;
+    color: #00f2fe;
+    font-weight: bold;
+    margin: 0;
+}
+
+.playerCount {
+    background: rgba(0, 242, 254, 0.15);
+    border: 1px solid #00f2fe;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #00f2fe;
+    margin: 0;
+}
+
+/* ── Player Cards ─────────────────────────────────────────────────────────── */
+.playerInfo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    min-height: 120px;
+}
+
+.playerCard {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    border-radius: 15px;
+    width: 180px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    transition: transform 0.3s;
+}
+
+.playerCard:hover { transform: scale(1.05); }
+
+.playerCard h3 {
+    color: #00f2fe;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.playerCard p span {
+    color: #ffd200;
+    font-weight: bold;
+}
+
+.emptyCard {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 15px;
+    width: 180px;
+    text-align: center;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Bet Options ──────────────────────────────────────────────────────────── */
+.betBox { width: 100%; text-align: center; }
+
+.betTitle {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ffd200;
+}
+
+.bet-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.bet-options input[type="radio"] { display: none; }
+
+.bet-options label {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.bet-options label:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.bet-options input[type="radio"]:checked + label {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: black;
+    font-weight: bold;
+    transform: scale(1.1);
+    border-color: #ffd200;
+}
+
+/* ── Action Buttons ───────────────────────────────────────────────────────── */
+.preBtn {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.preBtn button {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 35px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+    font-size: 16px;
+    color: black;
+}
+
+#readyBtn {
+    background: linear-gradient(135deg, #f44336, #c62828) !important;
+    color: white !important;
+}
+
+#readyBtn[data-ready="true"] {
+    background: linear-gradient(135deg, #43e97b, #38f9d7) !important;
+    color: black !important;
+}
+
+.preBtn button:hover { transform: scale(1.08); }
+
+.preBtn button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ── Guest Status Box ─────────────────────────────────────────────────────── */
+.guestStatusBox {
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* ── Kick Button ──────────────────────────────────────────────────────────── */
+.kickBtn {
+    background: linear-gradient(135deg, #f44336, #c62828);
+    border: none;
+    border-radius: 8px;
+    padding: 5px 12px;
+    cursor: pointer;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+    transition: transform 0.2s;
+}
+
+.kickBtn:hover { transform: scale(1.05); }
+
+/* ── Ready Badge ──────────────────────────────────────────────────────────── */
+.readyBadge {
+    font-size: 13px;
+    color: #aaa;
+    margin: 6px 0 0 0;
+    font-style: italic;
+}

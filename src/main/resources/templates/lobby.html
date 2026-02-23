@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lobby - GameX</title>
+    <link rel="stylesheet" th:href="@{/css/lobbystyle.css}">
+
+    <script th:inline="javascript">
+        const mode       = /*[[${mode}]]*/ "ttt";
+        const playername = /*[[${playername}]]*/ "Guest";
+        const playerId   = /*[[${playerId}]]*/ "";
+    </script>
+</head>
+<body>
+
+<section class="header">
+    <button class="headBtn" id="homeBtn">🏠 Home</button>
+    <span class="modeBadge" id="modeBadge"></span>
+</section>
+
+<div id="notification-container"></div>
+
+<!-- Online Players Panel -->
+<div id="usersPanel">
+    <button class="headBtn" id="onlineBtn" onclick="toggleUsers()">></button>
+    <h3>Online Players</h3>
+    <p id="onlineCount" class="onlineCount">0 online</p>
+    <ul id="users"></ul>
+</div>
+
+<!-- Invite Popup -->
+<div id="invitePanel">
+    <p id="inviteText"></p>
+    <div class="inviteBtns">
+        <button id="acceptInviteBtn">✅ Accept</button>
+        <button id="declineInviteBtn">❌ Decline</button>
+    </div>
+</div>
+
+<!-- Main Lobby Area -->
+<div id="preGame">
+
+    <div class="lobbyHeader">
+        <p id="prestatus">Waiting for players...</p>
+        <p id="playerCount" class="playerCount">1 / <span id="maxPlayers">2</span></p>
+    </div>
+
+    <!-- Player Cards -->
+    <div class="playerInfo" id="playerInfo"></div>
+
+    <!-- Bet Options — only visible to lobby owner -->
+    <div class="betBox" id="betBox">
+        <p class="betTitle">💰 Select Bet</p>
+        <div id="betForm" class="bet-options">
+            <input id="C0"   type="radio" name="bet" value="0">  <label for="C0">Free</label>
+            <input id="C10"  type="radio" name="bet" value="10"> <label for="C10">10 🪙</label>
+            <input id="C20"  type="radio" name="bet" value="20"> <label for="C20">20 🪙</label>
+            <input id="C50"  type="radio" name="bet" value="50"> <label for="C50">50 🪙</label>
+            <input id="C100" type="radio" name="bet" value="100"><label for="C100">100 🪙</label>
+        </div>
+    </div>
+
+    <!-- Non-owner status message -->
+    <div id="guestStatus" class="guestStatusBox" style="display:none;">
+        <p>⏳ Waiting for the host to start the game...</p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="preBtn">
+        <!-- Start only shown to owner -->
+        <button id="startBtn" onclick="startGame()" style="display:none;">🚀 Start</button>
+        <!-- Ready shown to everyone -->
+        <button id="readyBtn" data-ready="false" onclick="markReady()">Ready</button>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script th:src="@{/js/lobbyscript.js}"></script>
+
+</body>
+</html>

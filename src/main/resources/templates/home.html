@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameX</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+
+    <script th:inline="javascript">
+    	const username = /*[[${playername}]]*/ "Guest";
+        const userId = /*[[${userId}]]*/ "";
+    </script>
+</head>
+<body>
+
+<header>
+    <div class="logo">GameX</div>
+    <nav>
+        <a th:href="@{/home}">Home</a>
+        <a href="#games">Games</a>
+        <a th:href="@{/home/profile}">Profile</a>
+        <a href="#community">Community</a>
+        <a th:href="@{/home/logout}">Logout</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome, <span th:text="${playername}">User</span> 👋</h1>
+    <p>The Ultimate Multiplayer Gaming Platform!</p>
+</section>
+
+<div class="section" id="games">
+    <h2>Games</h2>
+
+    <div class="cards">
+
+        <div class="card" data-game="ttt">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Tic_tac_toe.svg/330px-Tic_tac_toe.svg.png" alt="TicTacToe">
+            <div class="title">Tic Tac Toe</div>
+            <button class="enter-btn">Enter</button>
+        </div>
+
+        <div class="card" data-game="iludo">
+            <img src="https://play-lh.googleusercontent.com/faPQs1tp3dEp1fYB7tCyZ4GW_M9diiVIV2eqOajiP_5piB6zqSgjRgVwN2ZT2lDX1A=w480-h960-rw" alt="Indian Ludo">
+            <div class="title">Indian Ludo</div>
+            <button class="enter-btn">Enter</button>
+        </div>
+
+        <div class="card" data-game="snake">
+            <img src="https://play-lh.googleusercontent.com/-H9hAy6YoUxu79BgspjH4ZenS5bD5d9LYddl7njEvxGmOtxtRqIXpo0kKUZCtA3pYQ" alt="Snake">
+            <div class="title">Snake</div>
+            <button class="enter-btn">Enter</button>
+        </div>
+
+        <div class="card">
+            <div class="title">Coming Soon</div>
+            <button class="enter-btn" disabled>Enter</button>
+        </div>
+
+    </div>
+</div>
+
+<div class="section" id="community">
+    <h2>Community</h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="title">Discussions</div>
+            <button class="enter-btn">Enter</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 GameX. All Rights Reserved.
+</footer>
+
+<!-- JavaScript -->
+<script>
+
+    // Scroll effect
+    window.addEventListener('scroll', () => {
+        const hero = document.querySelector('.hero');
+        if (window.scrollY > 100) {
+            hero.classList.add('scrolled');
+        } else {
+            hero.classList.remove('scrolled');
+        }
+    });
+
+    // Game redirect logic (Spring style)
+    document.querySelectorAll('.enter-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+
+            const card = e.target.closest('.card');
+            const game = card?.dataset.game;
+
+            if (!game) {
+                alert("Coming soon!");
+                return;
+            }
+
+            window.location.href = "/home/lobby?mode=" + game;
+        });
+    });
+
+</script>
+
+</body>
+</html>

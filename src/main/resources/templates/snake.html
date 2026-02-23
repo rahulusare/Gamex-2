@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Snake Game</title>
+<link rel="stylesheet" th:href="@{/css/snake.css}">
+
+<script th:inline="javascript">
+	const playername = /*[[${playername}]]*/"Guest";
+	const playerId = /*[[${playerId}]]*/"";
+	const gameId = /*[[${gameId}]]*/"";
+	const mode = "snake";
+	const lobbyId = /*[[${lobbyId}]]*/"";
+</script>
+</head>
+<body>
+
+	<h1 id="countdown" style="text-align: center; font-size: 60px;"></h1>
+
+	<div class="score-container">
+		<div class="my-score">
+			My Score: <span id="myScore">0</span>
+		</div>
+		<div class="opponent-score">
+			Opponent Score: <span id="opponentScore">0</span>
+		</div>
+	</div>
+
+	<div class="game-box">
+		<canvas id="game" width="600" height="500"></canvas>
+	</div>
+
+	<script
+		src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+	<script
+		src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+	<script th:src="@{/js/snake.js}"></script>
+
+</body>
+</html>
