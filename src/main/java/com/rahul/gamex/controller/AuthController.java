@@ -45,8 +45,8 @@ public class AuthController {
         Player player = service.loginAndReturnPlayer(playerName, password);
 
         if(player != null) {
-            model.addAttribute("playername", player.getpName());
-            model.addAttribute("playerId", player.getpId());
+            model.addAttribute("playername", player.getPName());
+            model.addAttribute("playerId", player.getPId());
 
             return "redirect:/home";
         }

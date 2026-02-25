@@ -1,5 +1,10 @@
 package com.rahul.gamex.model;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Setter
+@Getter
 public class PlayerInfo {
 
     private String playername;
@@ -14,7 +19,6 @@ public class PlayerInfo {
         this.playerCoins = playerCoins;
     }
 
-    // ── Convenience ───────────────────────────────────────────────────────────
 
     public void joinGame(String gameId) {
         this.inGame        = true;
@@ -25,23 +29,6 @@ public class PlayerInfo {
         this.inGame        = false;
         this.currentGameId = null;
     }
-
-    // ── Getters & Setters ─────────────────────────────────────────────────────
-
-    public String getPlayername() { return playername; }
-    public void setPlayername(String playername) { this.playername = playername; }
-
-    public String getPlayerId() { return playerId; }
-    public void setPlayerId(String playerId) { this.playerId = playerId; }
-
-    public int getPlayerCoins() { return playerCoins; }
-    public void setPlayerCoins(int playerCoins) { this.playerCoins = playerCoins; }
-
-    public boolean isInGame() { return inGame; }
-    public void setInGame(boolean inGame) { this.inGame = inGame; }
-
-    public String getCurrentGameId() { return currentGameId; }
-    public void setCurrentGameId(String currentGameId) { this.currentGameId = currentGameId; }
 
     @Override
     public String toString() { return playername; }

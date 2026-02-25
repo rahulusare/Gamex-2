@@ -27,7 +27,7 @@ public class PlayerService {
 	// ── Update Coins ──────────────────────────────────────────────────────────────
 	public void updateCoins(String playerId, int amount) {
 	    repository.findBypId(playerId).ifPresent(player -> {
-	        player.setpCoins(player.getpCoins() + amount);
+	        player.setPCoins(player.getPCoins() + amount);
 	        repository.save(player);
 	    });
 	}
@@ -45,12 +45,12 @@ public class PlayerService {
         }
 
         Player player = new Player();
-        player.setpName(playerName);
-        player.setpPwd(password);
+        player.setPName(playerName);
+        player.setPPwd(password);
 
         repository.save(player);
 
-        player.setpId("player_" + player.getId());
+        player.setPId("player_" + player.getId());
         repository.save(player);
 
         return "Registered Successfully";
@@ -65,7 +65,7 @@ public class PlayerService {
 
             Player player = optional.get();
  
-            if(player.getpPwd().equals(password)) {
+            if(player.getPPwd().equals(password)) {
 
                 player.setLastLogin(LocalDateTime.now());
                 repository.save(player);

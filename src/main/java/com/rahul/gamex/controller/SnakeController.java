@@ -163,7 +163,7 @@ public class SnakeController {
         endGame(game, originalDeadId, "survivor_failed");
     }
 
-    // ── Centralised Game-Over ─────────────────────────────────────────────────
+   
     private void endGame(SnakeGame game, String winnerId, String reason) {
         if (game.isGameOver()) return;
         game.markGameOver();
@@ -185,16 +185,17 @@ public class SnakeController {
             playerService.updateCoins(loserId,  -bet);
         }
 
-        String lobbyId = game.getLobbyId(); // ── NEW: stored on game
+        String lobbyId = game.getLobbyId();
 
         ObjectNode gameOverMsg = Json.create()
                 .put("type",        "gameOver")
                 .put("winner",      winnerName)
+                .put("winnerId", winnerId)
                 .put("deadPlayer",  loserName)
                 .put("winnerScore", winnerScore)
                 .put("loserScore",  loserScore)
                 .put("bet",         bet)
-                .put("lobbyId",     lobbyId);   // ── send lobbyId back for "Return to Lobby"
+                .put("lobbyId",     lobbyId); 
 
         messaging.convertAndSend("/queue/" + winnerId, gameOverMsg);
         messaging.convertAndSend("/queue/" + loserId,  gameOverMsg);
@@ -203,7 +204,7 @@ public class SnakeController {
         broadcastPlayers();
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
+   // Helpers
 
     private void sendError(String playerId, String message) {
         ObjectNode err = Json.create()

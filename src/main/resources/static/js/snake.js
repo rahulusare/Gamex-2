@@ -225,7 +225,7 @@ function showGameOver(data) {
     if (waitOverlay) waitOverlay.classList.remove("visible");
 
     document.getElementById("goTitle").textContent =
-        data.winner === playername ? "🏆 You Win!" : "💀 You Lose!";
+        data.winnerId === playerId ? "🏆 You Win!" : "💀 You Lose!";
 
     document.getElementById("goResult").textContent = `Winner: ${data.winner}`;
 
@@ -233,7 +233,7 @@ function showGameOver(data) {
         `Scores — ${data.winner}: ${data.winnerScore}  |  ${data.deadPlayer}: ${data.loserScore}`;
 
     if (data.bet > 0) {
-        const won = data.winner === playername;
+        const won = data.winnerId === playerId;
         document.getElementById("goCoins").textContent =
             won ? `+${data.bet} 🪙 coins added!` : `-${data.bet} 🪙 coins deducted`;
         document.getElementById("goCoins").style.color = won ? "#43e97b" : "#f44336";
