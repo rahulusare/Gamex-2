@@ -1,10 +1,8 @@
 package com.rahul.gamex.model;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
-@Setter
-@Getter
+@Data
 public class PlayerInfo {
 
     private String playername;

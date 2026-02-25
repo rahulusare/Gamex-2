@@ -6,7 +6,7 @@ import java.util.Optional;
 
 public interface PlayerRepository extends JpaRepository<Player, Long> {
 
-    Optional<Player> findByPName(String pName);
+    Optional<Player> findBypName(String pName);
     Optional<Player> findBypId(String pId);  
 
 }

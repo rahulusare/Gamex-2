@@ -10,11 +10,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
-@Setter
-@Getter
+@Data
 @Entity
 @Table(name = "players_data")
 public class Player {
@@ -41,6 +39,7 @@ public class Player {
     public PlayerInfo toPlayerInfo() {
         return new PlayerInfo(pName, pId, pCoins);
     }
+
 
     
 }

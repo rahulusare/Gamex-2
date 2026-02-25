@@ -40,7 +40,7 @@ public class PlayerService {
             return "playername and Password should not contain spaces!";
         }
 
-        if(repository.findByPName(playerName).isPresent()) {
+        if(repository.findBypName(playerName).isPresent()) {
             return "playername already exists!";
         }
 
@@ -59,7 +59,7 @@ public class PlayerService {
     // LOGIN
     public Player loginAndReturnPlayer(String playername, String password) {
 
-        Optional<Player> optional = repository.findByPName(playername);
+        Optional<Player> optional = repository.findBypName(playername);
 
         if(optional.isPresent()) {
 
