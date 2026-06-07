@@ -25,7 +25,6 @@ public class LobbyController {
     @Autowired
     private PlayerService playerService;
 
-    // ── Join ──────────────────────────────────────────────────────────────────
     @MessageMapping("/join")
     public void join(@Payload String payload, SimpMessageHeaderAccessor headerAccessor) {
         JsonNode json   = Json.parse(payload);
@@ -34,7 +33,7 @@ public class LobbyController {
 
         System.out.println("JOIN CALLED for: " + playerId + " lobbyId: " + lobbyId);
 
-        // ── Register session for disconnect detection ──────────────────────────
+        //Register session for disconnect detection
         String sessionId = headerAccessor.getSessionId();
         LobbyManager.registerSession(sessionId, playerId);
 
@@ -43,7 +42,7 @@ public class LobbyController {
 
         LobbyManager.addOnlinePlayer(player);
 
-        // ── Return-to-lobby: rejoin existing lobby ────────────────────────────
+        //Return-to-lobby: rejoin existing lobby 
         if (!lobbyId.isEmpty() && LobbyManager.lobbyExists(lobbyId)) {
             LobbyManager.joinLobby(lobbyId, playerId);
 
@@ -84,7 +83,7 @@ public class LobbyController {
             return;
         }
 
-        // ── Normal fresh join ─────────────────────────────────────────────────
+        // Normal fresh join 
         ObjectNode myData = Json.create()
                 .put("type",        "myData")
                 .put("playerId",    player.getPlayerId())
@@ -97,7 +96,6 @@ public class LobbyController {
         broadcastPlayers();
     }
 
-    // ── Invite ────────────────────────────────────────────────────────────────
     @MessageMapping("/invite")
     public void invite(@Payload String payload) {
         JsonNode json  = Json.parse(payload);
@@ -125,7 +123,7 @@ public class LobbyController {
         messaging.convertAndSend("/queue/" + toId, msg);
     }
 
-    // ── Accept ────────────────────────────────────────────────────────────────
+    //  Accept 
     @MessageMapping("/accept")
     public void accept(@Payload String payload) {
         JsonNode json     = Json.parse(payload);
@@ -152,8 +150,8 @@ public class LobbyController {
         int playerCount = LobbyManager.getPlayerCount(lobbyId);
         int maxPlayers  = LobbyManager.getMaxPlayers(lobbyId);
 
-        // ── Tell inviter: accepter joined (inviter IS owner) ──────────────────
-        // Also send lobbyRole so inviter knows their lobbyId and owner status
+        
+       
         ObjectNode inviterRole = Json.create()
                 .put("type",    "lobbyRole")
                 .put("lobbyId", lobbyId)
@@ -168,7 +166,7 @@ public class LobbyController {
                 .put("maxPlayers",  maxPlayers)
                 .put("isOwnerOfJoiner", false); // the joining player is NOT owner
 
-        // ── Tell accepter: inviter info + their own role ──────────────────────
+        //  Tell accepter: inviter info + their own role 
         ObjectNode accepterRole = Json.create()
                 .put("type",    "lobbyRole")
                 .put("lobbyId", lobbyId)
@@ -189,7 +187,7 @@ public class LobbyController {
         messaging.convertAndSend("/queue/" + accepterId, toAccepter);
     }
 
-    // ── Decline ───────────────────────────────────────────────────────────────
+    //  Decline 
     @MessageMapping("/decline")
     public void decline(@Payload String payload) {
         JsonNode json    = Json.parse(payload);
@@ -206,7 +204,7 @@ public class LobbyController {
         messaging.convertAndSend("/queue/" + inviterId, msg);
     }
 
-    // ── Ready ─────────────────────────────────────────────────────────────────
+    //  Ready 
     @MessageMapping("/ready")
     public void ready(@Payload String payload) {
         JsonNode json   = Json.parse(payload);
@@ -232,7 +230,6 @@ public class LobbyController {
         }
     }
 
-    // ── Kick ─────────────────────────────────────────────────────────────────
     @MessageMapping("/kick")
     public void kick(@Payload String payload) {
         JsonNode json      = Json.parse(payload);
@@ -267,7 +264,7 @@ public class LobbyController {
         }
     }
 
-    // ── Start Game ────────────────────────────────────────────────────────────
+    
     @MessageMapping("/startGame")
     public void startGame(@Payload String payload) {
         JsonNode json  = Json.parse(payload);
@@ -291,7 +288,7 @@ public class LobbyController {
         String gameId = switch (mode) {
             case "ttt"   -> TicTacToeManager.createGame(playerIds[0], playerIds[1], bet).getGameId();
             case "snake" -> SnakeManager.createGame(playerIds[0], playerIds[1], bet, lobbyId).getGameId();
-            case "iLudo" -> LudoManager.createGame(playerIds, bet).getGameId();
+            case "iLudo" -> "Comming soon";
             default      -> null;
         };
 
@@ -313,7 +310,7 @@ System.out.println("Lobby Id in lc: " + lobbyId);
         broadcastPlayers();
     }
 
-    // ── Broadcast Players ─────────────────────────────────────────────────────
+    
     private void broadcastPlayers() {
         var listNode = Json.mapper.createArrayNode();
 
@@ -330,7 +327,7 @@ System.out.println("Lobby Id in lc: " + lobbyId);
         messaging.convertAndSend("/topic/users", msg);
     }
 
-    // ── Send snapshot of lobby members to a rejoining player ─────────────────
+    
     private void sendLobbySnapshot(String lobbyId, String requestingPlayerId) {
         String[] lobbyPlayers = LobbyManager.getPlayerIds(lobbyId);
         int playerCount = LobbyManager.getPlayerCount(lobbyId);
@@ -353,7 +350,7 @@ System.out.println("Lobby Id in lc: " + lobbyId);
         }
     }
 
-    // ── Helper ────────────────────────────────────────────────────────────────
+ 
     private void sendError(String playerId, String message) {
         ObjectNode err = Json.create()
                 .put("type",    "error")

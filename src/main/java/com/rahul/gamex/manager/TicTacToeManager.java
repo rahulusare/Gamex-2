@@ -9,7 +9,7 @@ public class TicTacToeManager {
 
     private static final ConcurrentHashMap<String, TicTacToeGame> games = new ConcurrentHashMap<>();
 
-    // ── Create ────────────────────────────────────────────────────────────────
+   
 
     public static TicTacToeGame createGame(String playerId1, String playerId2, int bet) {
         String gameId = "GAME_ttt_" + UUID.randomUUID();
@@ -23,7 +23,7 @@ public class TicTacToeManager {
         return game;
     }
 
-    // ── Get ───────────────────────────────────────────────────────────────────
+    
 
     public static TicTacToeGame getGame(String gameId) {
         return games.get(gameId);
@@ -33,7 +33,7 @@ public class TicTacToeManager {
         return games.containsKey(gameId);
     }
 
-    // ── Move ──────────────────────────────────────────────────────────────────
+    
 
     public static boolean makeMove(String gameId, String playerId, int position) {
         TicTacToeGame game = getGame(gameId);
@@ -42,7 +42,7 @@ public class TicTacToeManager {
         return game.makeMove(playerId, position);
     }
 
-    // ── Info ──────────────────────────────────────────────────────────────────
+    
 
     public static String checkStatus(String gameId) {
         TicTacToeGame game = getGame(gameId);
@@ -74,7 +74,7 @@ public class TicTacToeManager {
         return game.getBoard();
     }
 
-    // ── End ───────────────────────────────────────────────────────────────────
+   
 
     public static void endGame(String gameId) {
         TicTacToeGame game = getGame(gameId);

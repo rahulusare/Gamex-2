@@ -23,7 +23,7 @@ public class SnakeController {
     @Autowired
     private PlayerService playerService;
 
-    // ── Join Game ─────────────────────────────────────────────────────────────
+    
     @MessageMapping("/snake/join")
     public void join(@Payload String payload) {
         JsonNode json   = Json.parse(payload);
@@ -54,7 +54,7 @@ public class SnakeController {
         });
     }
 
-    // ── Countdown ─────────────────────────────────────────────────────────────
+   
     private void startCountdown(SnakeGame game) throws InterruptedException {
         for (int i = 3; i > 0; i--) {
             ObjectNode countdown = Json.create()
@@ -73,7 +73,7 @@ public class SnakeController {
         }
     }
 
-    // ── Score Update ──────────────────────────────────────────────────────────
+    
     @MessageMapping("/snake/score")
     public void score(@Payload String payload) {
         JsonNode json   = Json.parse(payload);
@@ -87,7 +87,7 @@ public class SnakeController {
         game.updateScore(playerId, score);
 
         // ── NEW: if this player is the surviving one and a target score exists,
-        //   check if they've beaten the dead player's score ────────────────────
+        //   check if they've beaten the dead player's score 
         if (game.hasSurvivorTarget(playerId) && score > game.getSurvivorTargetScore()) {
             // survivor beat the dead player's score — end the game now
             endGame(game, playerId, "score_beat");
@@ -106,7 +106,7 @@ public class SnakeController {
         messaging.convertAndSend("/queue/" + opponentId, scoreUpdate);
     }
 
-    // ── Player Dead ───────────────────────────────────────────────────────────
+   
     @MessageMapping("/snake/dead")
     public void dead(@Payload String payload) {
         JsonNode json   = Json.parse(payload);
@@ -123,7 +123,7 @@ public class SnakeController {
         int survivorScore    = game.getScore(survivorId);
 
         if (deadScore > survivorScore) {
-            // ── Survivor must beat the dead player's score to win ─────────────
+            //  Survivor must beat the dead player's score to win 
             game.setSurvivorTarget(survivorId, deadScore);
 
             // Tell dead player to wait — game still going
@@ -143,12 +143,12 @@ public class SnakeController {
             messaging.convertAndSend("/queue/" + survivorId, keepGoingMsg);
 
         } else {
-            // ── Dead player's score was not higher — end immediately ──────────
+            // dead player score was not Higher
             endGame(game, survivorId, "opponent_dead");
         }
     }
 
-    // ── Survivor Also Died (without beating target) ── NEW message mapping ────
+    // ── Survivor Also Died (without beating target)
     @MessageMapping("/snake/survivorDead")
     public void survivorDead(@Payload String payload) {
         JsonNode json   = Json.parse(payload);
@@ -204,7 +204,7 @@ public class SnakeController {
         broadcastPlayers();
     }
 
-   // Helpers
+   
 
     private void sendError(String playerId, String message) {
         ObjectNode err = Json.create()

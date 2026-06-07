@@ -12,7 +12,7 @@ import org.springframework.web.bind.support.SessionStatus;
 @RequestMapping("/home")
 public class HomeController {
 
-	// ✅ Main Home Page
+	
 	@GetMapping
 	public String home(@SessionAttribute(required = false) String playername,
 			@SessionAttribute(required = false) String playerId, Model model) {
@@ -28,7 +28,7 @@ public class HomeController {
 		return "home";
 	}
 
-	// ✅ Lobby Page
+
 	@GetMapping("/lobby")
 	public String lobby(@RequestParam String mode, @SessionAttribute(required = false) String playername,
 			@SessionAttribute(required = false) String playerId, Model model) {
@@ -43,7 +43,7 @@ public class HomeController {
 		return "lobby";
 	}
 
-	// ✅ Game Page
+	
 	@GetMapping("/game")
 	public String game(@RequestParam String gameId, @RequestParam String mode,
 	        @RequestParam(required = false) String lobbyId,
@@ -65,7 +65,7 @@ public class HomeController {
 	    };
 	}
 
-	// ✅ Profile Page
+	
 	@GetMapping("/profile")
 	public String profile(@SessionAttribute(required = false) String playername, Model model) {
 
@@ -77,7 +77,7 @@ public class HomeController {
 		return "profile";
 	}
 
-	// ✅ Logout
+	
 	@GetMapping("/logout")
 	public String logout(SessionStatus status) {
 		status.setComplete();

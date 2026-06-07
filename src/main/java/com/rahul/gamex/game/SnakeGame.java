@@ -9,7 +9,7 @@ public class SnakeGame {
     private final String player1Id;
     private final String player2Id;
     private final int    bet;
-    private String lobbyId = ""; // ── NEW: lobby this game came from
+    private String lobbyId = "";
 
     // scores
     private final AtomicInteger score1 = new AtomicInteger(0);
@@ -23,11 +23,11 @@ public class SnakeGame {
     private Runnable startCallback;
     private final AtomicBoolean started = new AtomicBoolean(false);
 
-    // ── NEW: survivor target tracking ────────────────────────────────────────
+    // survivor target tracking 
     private volatile String  survivorId          = null;  // player who must keep playing
     private volatile int     survivorTargetScore = -1;    // score they must beat
 
-    // ── Constructor ───────────────────────────────────────────────────────────
+   
     public SnakeGame(String player1Id, String player2Id, int bet, String gameId) {
         this.player1Id = player1Id;
         this.player2Id = player2Id;
@@ -35,11 +35,11 @@ public class SnakeGame {
         this.gameId    = gameId;
     }
 
-    // ── Lobby linkage ─────────────────────────────────────────────────────────
+   
     public void setLobbyId(String lobbyId) { this.lobbyId = lobbyId; }
     public String getLobbyId()              { return lobbyId; }
 
-    // ── Player join / start ───────────────────────────────────────────────────
+    
     public void playerJoined() { joinedCount.incrementAndGet(); }
 
     public void waitForPlayersAndStart(Runnable callback) {
@@ -53,7 +53,7 @@ public class SnakeGame {
         }
     }
 
-    // ── Score ─────────────────────────────────────────────────────────────────
+    
     public void updateScore(String playerId, int score) {
         if (player1Id.equals(playerId)) score1.set(score);
         else if (player2Id.equals(playerId)) score2.set(score);
@@ -65,13 +65,13 @@ public class SnakeGame {
         return 0;
     }
 
-    // ── Death ─────────────────────────────────────────────────────────────────
+    
     public void playerDead(String playerId) {
         if (player1Id.equals(playerId)) p1Dead.set(true);
         else if (player2Id.equals(playerId)) p2Dead.set(true);
     }
 
-    // ── Survivor target ── NEW ────────────────────────────────────────────────
+    
     /**
      * Called when one player dies but had a higher score.
      * The survivor must beat targetScore to win.
@@ -88,30 +88,30 @@ public class SnakeGame {
 
     public int getSurvivorTargetScore() { return survivorTargetScore; }
 
-    // ── Game over ─────────────────────────────────────────────────────────────
+   
     public boolean isGameOver()  { return gameOver.get(); }
     public void markGameOver()   { gameOver.set(true); }
 
-    // ── Turn ──────────────────────────────────────────────────────────────────
+    
     public boolean getTurnForId(String playerId) {
         return player1Id.equals(playerId);
     }
 
-    // ── Opponent ──────────────────────────────────────────────────────────────
+    
     public String getOpponentId(String playerId) {
         if (player1Id.equals(playerId)) return player2Id;
         if (player2Id.equals(playerId)) return player1Id;
         return null;
     }
 
-    // ── Status ────────────────────────────────────────────────────────────────
+    
     public String checkGameStatus() {
         if (gameOver.get())  return "over";
         if (p1Dead.get() && p2Dead.get()) return "over";
         return "active";
     }
 
-    // ── Getters ───────────────────────────────────────────────────────────────
+   
     public String   getGameId()    { return gameId; }
     public String   getPlayer1Id() { return player1Id; }
     public String   getPlayer2Id() { return player2Id; }

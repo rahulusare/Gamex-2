@@ -19,7 +19,7 @@ public class TicTacToeGame implements Game {
     private final int boardSize = 5;
     private final int k = 4; // need k in a row to win
 
-    // ── Constructor ───────────────────────────────────────────────────────────
+    
 
     public TicTacToeGame(String player1Id, String player2Id, int bet, String gameId) {
         this.player1Id = player1Id;
@@ -31,7 +31,7 @@ public class TicTacToeGame implements Game {
         Arrays.fill(board, "");
     }
 
-    // ── Make Move ─────────────────────────────────────────────────────────────
+   
 
     @Override
     public synchronized boolean makeMove(String playerId, int index) {
@@ -49,7 +49,7 @@ public class TicTacToeGame implements Game {
         return true;
     }
 
-    // ── Check Status ──────────────────────────────────────────────────────────
+   
 
     @Override
     public synchronized String checkGameStatus() {
@@ -92,7 +92,7 @@ public class TicTacToeGame implements Game {
         return "DRAW";
     }
 
-    // ── Reset ─────────────────────────────────────────────────────────────────
+    
 
     public void resetBoard() {
         Arrays.fill(board, "");
@@ -100,7 +100,7 @@ public class TicTacToeGame implements Game {
         gameOver    = false;
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
+    
 
     public String getSymbolForUser(String playerId) {
         if (playerId.equals(player1Id)) return player1Symbol;
@@ -122,7 +122,7 @@ public class TicTacToeGame implements Game {
         return String.join(",", board);
     }
 
-    // ── Game Interface ────────────────────────────────────────────────────────
+  
 
     @Override public String getGameId()    { return gameId; }
     @Override public String getPlayer1Id() { return player1Id; }
@@ -140,7 +140,7 @@ public class TicTacToeGame implements Game {
         return currentTurn.equals(getSymbolForUser(playerId));
     }
 
-    // ── Getters ───────────────────────────────────────────────────────────────
+  
 
     public String[] getBoard()      { return board; }
     public int getBoardSize()       { return boardSize; }

@@ -15,7 +15,7 @@
     <div class="auth-box">
         <h2>Welcome Back!</h2>
 
-        <form action="/login" method="post">
+        <form th:action="@{/login}" method="post">
             <div class="input-group">
                 <label>👤 PlayerName</label>
                 <input type="text" name="playerName" placeholder="Enter your username" required/>

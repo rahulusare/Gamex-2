@@ -9,12 +9,12 @@ public class SnakeManager {
 
     private static final ConcurrentHashMap<String, SnakeGame> games = new ConcurrentHashMap<>();
 
-    // ── Create ────────────────────────────────────────────────────────────────
+    
     public static SnakeGame createGame(String playerId1, String playerId2, int bet) {
         return createGame(playerId1, playerId2, bet, "");
     }
 
-    // ── NEW: Create with lobbyId so game can send players back after ──────────
+    //Create with lobbyId so game can send players back after
     public static SnakeGame createGame(String playerId1, String playerId2, int bet, String lobbyId) {
         String gameId = "GAME_snake_" + UUID.randomUUID();
         SnakeGame game = new SnakeGame(playerId1, playerId2, bet, gameId);
@@ -28,7 +28,7 @@ public class SnakeManager {
         return game;
     }
 
-    // ── Get ───────────────────────────────────────────────────────────────────
+    
     public static SnakeGame getGame(String gameId) {
         return games.get(gameId);
     }
@@ -37,7 +37,7 @@ public class SnakeManager {
         return games.containsKey(gameId);
     }
 
-    // ── Info ──────────────────────────────────────────────────────────────────
+    
     public static String checkStatus(String gameId) {
         SnakeGame game = getGame(gameId);
         if (game == null) return "notFound";
@@ -56,7 +56,7 @@ public class SnakeManager {
         return game.getOpponentId(playerId);
     }
 
-    // ── End ───────────────────────────────────────────────────────────────────
+    
     public static void endGame(String gameId) {
         SnakeGame game = getGame(gameId);
         if (game == null) return;

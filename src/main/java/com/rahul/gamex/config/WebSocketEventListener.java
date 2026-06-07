@@ -1,15 +1,16 @@
 package com.rahul.gamex.config;
 
-import com.rahul.gamex.manager.LobbyManager;
-import com.rahul.gamex.model.PlayerInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.messaging.SessionDisconnectEvent;
-import tools.jackson.databind.node.ObjectNode;
+
+import com.rahul.gamex.manager.LobbyManager;
 import com.rahul.gamex.util.Json;
+
+import tools.jackson.databind.node.ObjectNode;
 
 @Component
 public class WebSocketEventListener {
@@ -17,7 +18,7 @@ public class WebSocketEventListener {
     @Autowired
     private SimpMessagingTemplate messaging;
 
-    // ── Session → playerId mapping (stored at /join time) ─────────────────────
+    // ── Session - playerId mapping (stored at /join time) 
     // We store this in LobbyManager so we can look up playerId on disconnect
     @EventListener
     public void handleDisconnect(SessionDisconnectEvent event) {

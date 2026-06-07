@@ -9,13 +9,13 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class LobbyManager {
 
-    // playerId → PlayerInfo
+    // playerId - PlayerInfo
     private static final ConcurrentHashMap<String, PlayerInfo> onlinePlayers = new ConcurrentHashMap<>();
 
-    // lobbyId → Lobby
+    // lobbyId - Lobby
     private static final ConcurrentHashMap<String, Lobby> lobbies = new ConcurrentHashMap<>();
 
-    // ── NEW: sessionId → playerId (for disconnect detection) ─────────────────
+    // sessionId - playerId (for disconnect detection) 
     private static final ConcurrentHashMap<String, String> sessionToPlayer = new ConcurrentHashMap<>();
 
     private static class Lobby {
@@ -64,7 +64,7 @@ public class LobbyManager {
         boolean isOwner(String playerId) { return ownerId.equals(playerId); }
     }
 
-    // ── Session tracking ──────────────────────────────────────────────────────
+    //------------ Session tracking------------------------------------------
     public static void registerSession(String sessionId, String playerId) {
         sessionToPlayer.put(sessionId, playerId);
     }
@@ -77,7 +77,7 @@ public class LobbyManager {
         sessionToPlayer.remove(sessionId);
     }
 
-    // ── Online Players ────────────────────────────────────────────────────────
+    // ------------------Online Players ─---------------------------------
     public static void addOnlinePlayer(PlayerInfo player) {
         onlinePlayers.put(player.getPlayerId(), player);
     }
@@ -86,7 +86,7 @@ public class LobbyManager {
         return onlinePlayers.get(playerId);
     }
 
-    // ── Remove player and kick from any lobby they were in ────────────────────
+    // Remove player and kick from any lobby they were in 
     public static void removeOnlinePlayer(String playerId) {
         onlinePlayers.remove(playerId);
         lobbies.forEach((lobbyId, lobby) -> {
@@ -100,7 +100,7 @@ public class LobbyManager {
         return onlinePlayers.values();
     }
 
-    // ── Lobbies ───────────────────────────────────────────────────────────────
+    // ── Lobbies----------------------------------------------
     public static void createLobby(String lobbyId, String inviterId, String mode) {
         Lobby lobby = new Lobby(mode, inviterId);
         lobby.addPlayer(inviterId);

@@ -3,32 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <title>Lobby - GameX</title>
-    <link rel="stylesheet" th:href="@{/css/lobbystyle.css}">
+    <link rel="stylesheet" th:href="@{/css/lobbystyle.css(v=4)}">
 
+    <!-- Game variables from server -->
     <script th:inline="javascript">
         const mode       = /*[[${mode}]]*/ "ttt";
         const playername = /*[[${playername}]]*/ "Guest";
         const playerId   = /*[[${playerId}]]*/ "";
     </script>
+
+    <!-- Panel toggle inline — works regardless of JS file cache -->
+    <script>
+        function toggleUsers() {
+            const panel = document.getElementById("usersPanel");
+            const btn   = document.getElementById("onlineBtn");
+            panel.style.removeProperty("left");
+            const isOpen = panel.classList.toggle("open");
+            btn.textContent = isOpen ? "‹" : "›";
+        }
+    </script>
 </head>
 <body>
 
+<!-- ── Header ─────────────────────────────────────────── -->
 <section class="header">
     <button class="headBtn" id="homeBtn">🏠 Home</button>
     <span class="modeBadge" id="modeBadge"></span>
 </section>
 
+<!-- ── Notifications ──────────────────────────────────── -->
 <div id="notification-container"></div>
 
-<!-- Online Players Panel -->
+<!-- ── Online Players Panel ───────────────────────────── -->
 <div id="usersPanel">
-    <button class="headBtn" id="onlineBtn" onclick="toggleUsers()">></button>
+    <!-- NOTE: NO class="headBtn" here — that was breaking the button -->
+    <button id="onlineBtn" onclick="toggleUsers()">›</button>
     <h3>Online Players</h3>
     <p id="onlineCount" class="onlineCount">0 online</p>
     <ul id="users"></ul>
 </div>
 
-<!-- Invite Popup -->
+<!-- ── Invite Popup ───────────────────────────────────── -->
 <div id="invitePanel">
     <p id="inviteText"></p>
     <div class="inviteBtns">
@@ -37,7 +52,7 @@
     </div>
 </div>
 
-<!-- Main Lobby Area -->
+<!-- ── Main Lobby Area ────────────────────────────────── -->
 <div id="preGame">
 
     <div class="lobbyHeader">
@@ -60,24 +75,23 @@
         </div>
     </div>
 
-    <!-- Non-owner status message -->
+    <!-- Non-owner waiting message -->
     <div id="guestStatus" class="guestStatusBox" style="display:none;">
         <p>⏳ Waiting for the host to start the game...</p>
     </div>
 
     <!-- Action Buttons -->
     <div class="preBtn">
-        <!-- Start only shown to owner -->
         <button id="startBtn" onclick="startGame()" style="display:none;">🚀 Start</button>
-        <!-- Ready shown to everyone -->
         <button id="readyBtn" data-ready="false" onclick="markReady()">Ready</button>
     </div>
 
 </div>
 
+<!-- ── Scripts ────────────────────────────────────────── -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
-<script th:src="@{/js/lobbyscript.js}"></script>
+<script th:src="@{/js/lobbyscript.js(v=4)}"></script>
 
 </body>
 </html>
